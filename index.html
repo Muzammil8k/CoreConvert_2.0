@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoreConvert — iPhone File Converter</title>
+  <meta name="description" content="Convert iPhone HEIC photos and MOV videos to JPG, PNG, MP4 and more. Fast, private, 100% in your browser.">
+  <meta name="keywords" content="HEIC converter, MOV to MP4, iPhone photo converter, HEIF to JPG, free converter">
+
+  <!-- =====================================================
+       GOOGLE ADSENSE — Replace with your publisher ID
+       Paste the script AdSense gives you here
+  ====================================================== -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4170465201896711"
+     crossorigin="anonymous"></script>
+
+     <script src="https://unpkg.com/coi-serviceworker@0.1.7/coi-serviceworker.min.js"></script>
+     
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- =====================================================
+       TOP BANNER AD — Replace ins block with your AdSense unit
+  ====================================================== -->
+  <div class="ad-banner-top-wrap">
+    <!-- YOUR ADSENSE LEADERBOARD UNIT GOES HERE
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-XXXXXXXXXXXXXXXXX"
+         data-ad-slot="YOUR_SLOT_ID"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    -->
+    <!-- PLACEHOLDER (remove once AdSense is live) -->
+    <div class="ad-slot ad-banner-top">
+      <span>Advertisement</span>
+      <span class="ad-label">728×90 — Leaderboard</span>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">
+      <div class="logo-icon">⬡</div>
+      CoreConvert
+    </div>
+    <div class="header-right">
+      <div class="usage-pill" id="usage-pill" onclick="openProModal()">
+        <div class="usage-dot" id="usage-dot"></div>
+        <span id="usage-text">0/30 free</span>
+      </div>
+      <button class="btn-icon" id="theme-toggle" title="Toggle theme">🌙</button>
+      <button class="btn-icon" id="settings-btn" title="Settings">⚙️</button>
+      <button class="btn-pro" onclick="openProModal()">👑 <span>Go Pro</span></button>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <div class="hero">
+      <h1>Convert iPhone files<br>to anything.</h1>
+      <p class="hero-sub">HEIC photos, MOV videos &amp; more — fast, private, in bulk.</p>
+      <div class="privacy-badge">🔒 Files never leave your device · 100% in-browser</div>
+
+      <div class="drop-zone" id="drop-zone">
+        <span class="drop-zone-icon">📂</span>
+        <h3>Drop files or a folder here</h3>
+        <p>Drag from your file manager, or choose below</p>
+        <div class="btn-group">
+          <button class="btn-primary" id="pick-files">📄 Choose Files</button>
+          <button class="btn-secondary" id="pick-folder">📁 Choose Folder</button>
+        </div>
+        <p class="supported-formats">
+          <span>HEIC · HEIF · MOV · M4V · 3GP</span> &nbsp;+&nbsp; JPG · PNG · WebP · MP4 · MKV · AVI
+        </p>
+      </div>
+    </div>
+
+    <div class="container">
+
+      <!-- FFMPEG NOTICE -->
+      <div class="ffmpeg-notice" id="ffmpeg-notice">
+        <span class="spin">⚙️</span>
+        <span id="ffmpeg-notice-text">Loading video engine (FFmpeg.wasm) — downloads ~30MB on first use, then cached…</span>
+      </div>
+
+      <!-- QUEUE CONTROLS -->
+      <div class="queue-controls" id="queue-controls">
+        <div class="queue-stats">
+          <strong id="q-count">0</strong> <span id="q-label">files ready</span>
+        </div>
+        <div class="queue-actions">
+          <button class="btn-convert-all" id="btn-convert-all">▶ Convert All</button>
+          <button class="btn-secondary" id="btn-download-all" disabled>⬇ Download All (ZIP)</button>
+          <button class="btn-ghost" id="btn-clear">🗑 Clear</button>
+        </div>
+      </div>
+
+      <!-- QUEUE LIST -->
+      <div class="queue" id="queue"></div>
+
+      <!-- =====================================================
+           MID RECTANGLE AD — Replace with your AdSense unit
+      ====================================================== -->
+      <div class="ad-mid-section" id="ad-mid-section" style="display:none">
+        <!-- YOUR ADSENSE RECTANGLE UNIT GOES HERE
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-XXXXXXXXXXXXXXXXX"
+             data-ad-slot="YOUR_SLOT_ID"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        -->
+        <!-- PLACEHOLDER (remove once AdSense is live) -->
+        <div class="ad-slot ad-rectangle">
+          <span>Advertisement</span>
+          <span class="ad-label">300×250 — Medium Rectangle</span>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-badges">
+      <div class="footer-badge">🔒 100% Private</div>
+      <div class="footer-badge">⚡ No Upload</div>
+      <div class="footer-badge">🌐 Works Offline*</div>
+      <div class="footer-badge">🆓 Free Tier</div>
+    </div>
+    <p>CoreConvert — All conversions happen in your browser. No files are ever uploaded to any server.</p>
+    <p style="margin-top:6px">
+      Powered by <a href="https://ffmpegwasm.netlify.app" target="_blank" rel="noopener">FFmpeg.wasm</a>
+      &amp; heic2any. &nbsp;*Requires initial ~30MB library download (cached after first use).
+    </p>
+  </footer>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- HIDDEN FILE INPUTS -->
+  <input type="file" id="file-input" multiple
+    accept=".heic,.heif,.mov,.m4v,.mp4,.3gp,.avi,.mkv,.jpg,.jpeg,.png,.webp,.gif,.bmp,.tiff,.tif"
+    style="display:none">
+  <input type="file" id="folder-input" webkitdirectory multiple style="display:none">
+
+  <!-- SETTINGS MODAL -->
+  <div class="modal-overlay" id="settings-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>⚙️ Settings</h2>
+        <button class="modal-close" onclick="closeSettings()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="settings-section-title">Image Defaults</p>
+        <div class="settings-row">
+          <div class="settings-group">
+            <label>Default Output Format</label>
+            <select id="s-img-format">
+              <option value="jpg">JPG (smallest)</option>
+              <option value="png">PNG (lossless)</option>
+              <option value="webp">WebP (modern)</option>
+            </select>
+          </div>
+          <div class="settings-group">
+            <label>Image Quality <span class="settings-slider-val" id="s-img-quality-val">90</span></label>
+            <input type="range" id="s-img-quality" min="10" max="100" step="5"
+              style="width:100%;accent-color:var(--accent);margin-top:8px">
+            <small>Higher = better quality, larger file size</small>
+          </div>
+        </div>
+
+        <hr class="settings-divider">
+        <p class="settings-section-title">Video Defaults</p>
+        <div class="settings-row">
+          <div class="settings-group">
+            <label>Default Output Format</label>
+            <select id="s-vid-format">
+              <option value="mp4">MP4 (universal)</option>
+              <option value="webm">WebM (web-optimized)</option>
+              <option value="avi">AVI (legacy)</option>
+            </select>
+          </div>
+          <div class="settings-group">
+            <label>Video Quality Preset</label>
+            <select id="s-vid-quality">
+              <option value="low">Low — small file</option>
+              <option value="medium">Medium</option>
+              <option value="high">High (recommended)</option>
+              <option value="lossless">Lossless — largest</option>
+            </select>
+          </div>
+        </div>
+
+        <hr class="settings-divider">
+        <p class="settings-section-title">Processing</p>
+        <div class="settings-group">
+          <label>Parallel Image Jobs</label>
+          <select id="s-parallel">
+            <option value="auto">Auto (detect CPU cores)</option>
+            <option value="1">1 — Safe / Low CPU</option>
+            <option value="2">2</option>
+            <option value="4">4</option>
+            <option value="8">8 — Aggressive</option>
+          </select>
+          <small>Video conversions always run one at a time.</small>
+        </div>
+        <div class="settings-group">
+          <label>Output Filename</label>
+          <select id="s-suffix">
+            <option value="">Keep original name</option>
+            <option value="_converted">Add _converted suffix</option>
+            <option value="_cc">Add _cc suffix</option>
+          </select>
+        </div>
+
+        <hr class="settings-divider">
+        <p class="settings-section-title">Appearance</p>
+        <div class="toggle-row">
+          <span>Dark Mode</span>
+          <button class="toggle" id="s-dark-toggle"></button>
+        </div>
+
+        <hr class="settings-divider">
+        <div class="free-tier-bar">
+          <div class="tier-label" id="s-usage-text">0 / 30 conversions used this month</div>
+          <div class="tier-track">
+            <div class="tier-fill" id="s-tier-fill" style="width:0%"></div>
+          </div>
+        </div>
+        <br>
+        <button class="btn-primary" style="width:100%"
+          onclick="closeSettings();openProModal()">
+          👑 Upgrade to Pro — Unlimited Conversions
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRO MODAL -->
+  <div class="modal-overlay" id="pro-modal">
+    <div class="modal-box">
+      <div class="pro-gradient-header">
+        <div class="crown">👑</div>
+        <h2>CoreConvert Pro</h2>
+        <p>Unlimited conversions, zero restrictions.</p>
+      </div>
+      <div class="modal-body">
+        <ul class="pro-features">
+          <li><span class="check">✓</span> <strong>Unlimited</strong> conversions (vs 30/month free)</li>
+          <li><span class="check">✓</span> Priority conversion queue</li>
+          <li><span class="check">✓</span> Advanced quality controls &amp; presets</li>
+          <li><span class="check">✓</span> Batch rename with custom patterns</li>
+          <li><span class="check">✓</span> Video trim &amp; resize on export</li>
+          <li><span class="check">✓</span> No ads — ever</li>
+          <li><span class="check">✓</span> Priority support</li>
+        </ul>
+        <div class="pro-price">
+          <div class="price">$4.99</div>
+          <div class="price-sub">per month · cancel anytime</div>
+          <div class="price-sub" style="margin-top:4px">Or ~$0.10 per 10 conversions over limit</div>
+        </div>
+        <button class="btn-pro-cta"
+          onclick="showToast('Payments coming soon! 🚀','info');closeProModal()">
+          Get Pro — $4.99/mo
+        </button>
+        <br><br>
+        <button class="btn-ghost" style="width:100%" onclick="closeProModal()">
+          Continue with free plan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIBRARIES -->
+  <script src="https://unpkg.com/heic2any@0.0.4/dist/heic2any.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <!-- FFmpeg UMD — reliable cross-browser loading -->
+  <script src="https://unpkg.com/@ffmpeg/ffmpeg@0.11.6/dist/ffmpeg.min.js"></script>
+
+  <script src="app.js"></script>
+</body>
+</html>
